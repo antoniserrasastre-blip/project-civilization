@@ -92,10 +92,31 @@ la estrategia y ver que se cumple. El detalle vive fuera del repo (nodo ICM, ver
   por dominio en cada opción, línea de obra con obraPendiente() — activa con %, siguiente con
   faltantes, o aviso de fallo seguro — y el 'corto' cuantificado «(8/15)»); la meta como
   promesa («el clan alzará el Monumento») en el HUD. 5 design tests del helper puro.
-- [ ] **Dioses Rivales** (Fase 7 original): pospuesto tras validar el loop.
+- [x] **IMPERIOS v0 — capa estratégica multi-civilización** (02-07-2026, primer slice de la
+  visión Civ/EU4/WorldBox): motor §A4 nuevo y autocontenido en `lib/empires/` — mundo
+  procedural partido en ~26 provincias especializadas (Voronoi determinista, recurso por
+  terreno dominante), 6 civs con dios propio (el jugador es Tramuntana; 5 dioses IA con
+  estrategia conquista/comercio/sabiduría/fe que usan LOS MISMOS verbos que el jugador),
+  economía anual (producción+subsistencia+recolección lateral, comercio con conservación,
+  hambruna, capacidad de carga emergente), árbol de 16 techs en 4 eras, cultura+lealtad con
+  independencias, gobernadores con sucesión y linaje Elegido, guerra (batallas anuales,
+  cansancio→paz, TREGUA de 12 años, defensa de capital), 5 milagros con cooldown y 4
+  victorias (apoteosis/conquista/cultural/científica). UI en `/imperios`: mapa canvas
+  estilo WorldBox (tinte por imperio, fronteras, iconos) + panel divino + ficha de
+  provincia + autoplay ×1/×4. 69 tests de diseño (determinismo 50 años byte-idéntico,
+  round-trip a mitad de partida, sin floats, conservación del comercio, longevidad 200
+  años × 3 seeds). Balance calibrado empíricamente con `scripts/tune-imperios.ts` tras
+  playtest browser (antes: científica año ~40 y jugador aniquilado; ahora: victorias año
+  ~110-120, tipos variados por seed, jugador ocioso vivo en 5/5).
+  - [ ] e2e Playwright de /imperios (hoy: smoke browser manual verde, 0 errores consola).
+  - [ ] Enlace desde la home / selector de modo (hoy la ruta es directa).
+  - [ ] Puente narrativo Primigenia→Imperios (el Monumento como puerta de entrada).
+- [ ] **Dioses Rivales en Primigenia** (Fase 7 original): pospuesto tras validar el loop.
+  En IMPERIOS ya existen como dioses IA de la capa estratégica.
 
 ## Estado Actual
-- Motor Determinista (§A4): ✅ Operativo (suite 925/925, tsc=0, eslint=0 errores, e2e ciclo verde)
+- Motor Determinista (§A4): ✅ Operativo (suite 994/994, tsc=0, eslint=0 errores, e2e ciclo verde)
+- IMPERIOS (capa estratégica multi-civ, `/imperios`): ✅ Operativo (motor puro + IA rival + UI)
 - Features-flags por subsistema: ✅ Operativo (laboratorio = casi todo OFF; clásico intacto)
 - Sistema de Tech (unlocks por condición): ✅ Operativo · ⚠️ `tech.wisdom` es contador MUERTO
   (nada lo incrementa; la generación de sabiduría SHAMAN_HUT/curanderos no existe — deuda
